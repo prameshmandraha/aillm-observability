@@ -1,0 +1,25 @@
+THis is dataset
+[
+    ("req-001", "What is RAG?",
+     "RAG stands for Retrieval-Augmented Generation. It combines retrieval of relevant documents with LLM generation."),
+    ("req-002", "How does prompt injection work?",
+     "Prompt injection is an attack where malicious instructions are embedded in user input to override system prompts."),
+    ("req-003", "What is model drift?",
+     "Model drift occurs when LLM output quality degrades over time due to changes in input distribution or model updates."),
+]
+
+and this is response
+Simulating live requests...
+
+req-001: faith=1.00 relev=1.00 latency=5120ms cost=$0.00181
+req-002: faith=0.95 relev=0.98 latency=4169ms cost=$0.00237
+req-003: faith=0.95 relev=0.98 latency=2930ms cost=$0.00145
+
+Live metrics window:
+  requests_in_window: 3
+  avg_faithfulness: 0.967
+  avg_relevancy: 0.987
+  avg_latency_ms: 4073.0
+  p95_latency_ms: 5120.0
+  total_cost_usd: 0.0056
+  cost_per_query_usd: 0.001878

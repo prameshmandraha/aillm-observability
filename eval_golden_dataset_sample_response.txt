@@ -1,0 +1,36 @@
+This is dataset
+[
+    {
+        "id": "q001",
+        "question": "What is the capital of France?",
+        "ideal_answer": "Paris",
+        "context": "France is a country in Western Europe. Its capital city is Paris.",
+        "category": "factual"
+    },
+    {
+        "id": "q002",
+        "question": "What are the main benefits of microservices architecture?",
+        "ideal_answer": "Independent deployment, scalability per service, technology flexibility, fault isolation",
+        "context": "Microservices architecture decomposes applications into small independent services that can be deployed, scaled, and updated independently.",
+        "category": "technical"
+    },
+    {
+        "id": "q003",
+        "question": "Summarise the key risk of using LLMs in production",
+        "ideal_answer": "Hallucination, prompt injection, data privacy exposure, non-determinism, cost unpredictability",
+        "context": "LLMs in production face risks including hallucination of facts, prompt injection attacks, PII exposure in training or inference, non-deterministic outputs, and unpredictable token costs.",
+        "category": "analysis"
+    }
+and this is response
+Running evaluation on golden dataset...
+
+  q001: faith=1.00 relev=1.00 sim=0.95 (1892ms)
+  q002: faith=1.00 relev=0.70 sim=0.50 (2327ms)
+  q003: faith=0.95 relev=0.98 sim=0.88 (3055ms)
+
+=== Evaluation Summary ===
+Questions evaluated : 3
+Avg faithfulness   : 0.983
+Avg relevancy      : 0.893
+Avg similarity     : 0.777
+Avg latency        : 2425ms

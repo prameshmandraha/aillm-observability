@@ -1,0 +1,83 @@
+======================================================================
+COMPARING METRIC CALCULATION METHODS
+======================================================================
+
+Question: What is the wire transfer limit for corporate accounts?
+
+LLM Answer: The corporate wire transfer limit is $500,000 per day for standard processing and $1,000,000 per day...
+
+Ideal Answer: The corporate wire transfer limit is $500,000 per day....
+
+Context: Corporate wire transfer limit is $500,000 per day. Standard processing is 1-2 business days. Expedit...
+
+----------------------------------------------------------------------
+1️⃣  METHOD 1: LLM-as-Judge (Claude Haiku subjectively scores)
+----------------------------------------------------------------------
+Speed: Slow (100-400ms)
+Cost: Expensive (~$0.001 per eval)
+Accuracy: High (understands nuance)
+Deterministic: No (different runs may vary)
+
+Results:
+  Faithfulness: 0.500
+  Relevancy:    0.900
+  Similarity:   0.300
+
+----------------------------------------------------------------------
+2️⃣  METHOD 2: String Similarity (TF-IDF vectorization)
+----------------------------------------------------------------------
+Speed: Fast (<1ms)
+Cost: Free
+Accuracy: Medium (doesn't understand meaning)
+Deterministic: Yes (same input = same output)
+
+Results:
+  TF-IDF Similarity: 0.743
+  Word Overlap:      0.889
+
+----------------------------------------------------------------------
+3️⃣  METHOD 3: RAGAS Metrics (Gold standard for RAG eval)
+----------------------------------------------------------------------
+Speed: Slow (requires multiple LLM calls)
+Cost: Moderate-to-Expensive
+Accuracy: Very High (rigorous claim verification)
+Deterministic: No (uses LLM scoring)
+
+Results:
+  Faithfulness: 0.500
+  Relevancy:    1.000
+
+======================================================================
+WHICH METHOD TO USE?
+======================================================================
+
+Pre-deployment ( offline eval):
+  → Use LLM-as-judge OR RAGAS (spend the tokens for accuracy)
+  → Validation on a golden dataset — quality over speed
+  
+Production ( online scoring):
+  → Use string similarity (TF-IDF) for speed
+  → Sample every 100th request with LLM-judge for audit trail
+  → Accept latency trade-off: TF-IDF <1ms vs LLM 200-400ms
+  
+Drift detection (drift detector):
+  → Use fast metrics (string similarity, word overlap)
+  → Alert on statistical changes in the metric, not absolute scores
+  → Trending matters more than individual accuracy
+  
+Production at scale (10k+ requests/day):
+  → String similarity for all requests
+  → LLM-as-judge on a random 1% sample (audit + accuracy check)
+  → RAGAS only for regression testing before model updates
+    
+
+======================================================================
+SUMMARY TABLE
+======================================================================
+Metric                    LLM Judge       TF-IDF          Word Overlap    RAGAS          
+-------------------------------------------------------------------------------------
+Faithfulness              0.500           N/A             N/A             0.500          
+Relevancy                 0.900           N/A             N/A             1.000          
+Similarity                0.300           0.743           0.889           N/A            
+Speed                     Slow (200ms)    <1ms            <1ms            Slow (>1s)     
+Cost                      ~$0.001         Free            Free            ~$0.005   
